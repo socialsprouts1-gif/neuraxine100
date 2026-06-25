@@ -1,6 +1,8 @@
 // Year
 document.getElementById("year").textContent = new Date().getFullYear();
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // Navbar shadow on scroll
 const nav = document.getElementById("nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
@@ -56,6 +58,29 @@ const countObserver = new IntersectionObserver(
   { threshold: 0.6 }
 );
 document.querySelectorAll(".stat-num").forEach((el) => countObserver.observe(el));
+
+// 3D scene parallax tilt (follows cursor)
+const sceneInner = document.getElementById("sceneInner");
+const scene = document.getElementById("scene");
+if (sceneInner && scene && !reduceMotion) {
+  const baseX = 8, baseY = -16;
+  let raf = null;
+  const onMove = (e) => {
+    const r = scene.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      sceneInner.style.transform =
+        `rotateX(${baseX - py * 14}deg) rotateY(${baseY + px * 20}deg)`;
+    });
+  };
+  const reset = () => {
+    sceneInner.style.transform = `rotateX(${baseX}deg) rotateY(${baseY}deg)`;
+  };
+  scene.addEventListener("mousemove", onMove);
+  scene.addEventListener("mouseleave", reset);
+}
 
 // Contact form (front-end demo)
 const form = document.getElementById("contactForm");
