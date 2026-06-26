@@ -507,3 +507,87 @@ a { color: inherit; text-decoration: none; }
   .orbit-item:nth-child(9)  { transform: rotate(240deg) translateX(var(--r)) rotate(-240deg); }
   .orbit-item:nth-child(10) { transform: rotate(300deg) translateX(var(--r)) rotate(-300deg); }
 }
+
+/* ---------- Tools marquee (2nd row) ---------- */
+.marquee-tools { margin-top: .8rem; }
+.marquee-tools .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 22s;
+  gap: .8rem;
+}
+.tool-badge {
+  font-size: .82rem; font-family: var(--font-body); font-weight: 500;
+  color: rgba(231,233,243,0.5); padding: .28rem .85rem;
+  border: 1px solid rgba(163,230,53,0.18); border-radius: 999px;
+  background: rgba(163,230,53,0.04);
+  transition: color .22s, border-color .22s;
+}
+.marquee-tools .marquee-track span:hover { color: var(--brand); }
+.tool-badge:hover { border-color: rgba(163,230,53,0.5); }
+
+/* ---------- Agent OS section ---------- */
+.agent-os { text-align: center; }
+
+.agent-graph-wrap {
+  position: relative; margin: 2rem auto 0;
+  max-width: 860px; width: 100%;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(163,230,53,0.05), transparent 70%);
+  border: 1px solid var(--border); border-radius: 24px;
+  overflow: hidden;
+}
+
+#agentCanvas { display: block; width: 100%; height: auto; }
+
+.agent-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem;
+  margin-top: 1.6rem;
+}
+.agent-legend span {
+  font-size: .8rem; color: var(--muted); padding: .28rem .8rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); transition: color .2s, border-color .2s;
+}
+.agent-legend span:hover { color: var(--brand); border-color: rgba(163,230,53,0.45); }
+
+/* ---------- Morphing blob ---------- */
+.cta { position: relative; overflow: hidden; }
+
+.morph-blob {
+  position: absolute; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  pointer-events: none; filter: blur(2px);
+  animation: blobMorph 11s ease-in-out infinite;
+}
+.cta-blob {
+  width: 500px; height: 500px; top: -120px; right: -100px;
+  background: radial-gradient(circle at 38% 38%, rgba(163,230,53,0.16), rgba(163,230,53,0.04) 55%, transparent);
+  animation-delay: -2s;
+}
+.cta-blob-2 {
+  width: 320px; height: 320px; bottom: -80px; left: -60px;
+  background: radial-gradient(circle at 50% 50%, rgba(132,204,22,0.1), transparent 65%);
+  animation-delay: -6s; animation-duration: 14s;
+}
+@keyframes blobMorph {
+  0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  20%      { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+  45%      { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+  70%      { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+}
+
+/* ---------- Magnetic button tweak ---------- */
+.btn { will-change: transform; }
+
+/* ---------- Process pipeline connector ---------- */
+.steps { position: relative; }
+@media (min-width: 901px) {
+  .steps::after {
+    content: '';
+    position: absolute;
+    top: calc(2.6rem + .7rem);
+    left: calc(25% - .6rem);
+    right: calc(25% - .6rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(163,230,53,0.3) 20%, rgba(163,230,53,0.3) 80%, transparent);
+  }
+  .step-num { position: relative; z-index: 1; }
+}
